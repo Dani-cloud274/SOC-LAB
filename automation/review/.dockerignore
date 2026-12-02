@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!review_app/
+!review_app/**
+!wsgi.py
+!install.py
+!tests/
+!tests/**
+**/__pycache__/

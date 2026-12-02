@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Revisión de incidentes{% endblock %} · SOC-LAB</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">S</span> SOC-LAB <span class="brand-sub">/ Analyst console</span></a>
+{% if session.get('analyst') %}<div class="identity"><span class="dot"></span>{{ session['analyst'] }}<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="quiet" type="submit">Salir</button></form></div>{% endif %}</header>
+<main>{% for message in get_flashed_messages() %}<div class="notice success" role="status">{{ message }}</div>{% endfor %}{% block body %}{% endblock %}</main>
+<footer>SOC-LAB · Laboratorio local · Horas expresadas en UTC</footer>
+</body>
+</html>

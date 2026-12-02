@@ -1,0 +1,26 @@
+flowchart TB
+  subgraph Windows["Windows: puesto del analista"]
+    B["Navegador"]
+    C["Codex"]
+  end
+  subgraph Ubuntu["VM soc-lab: Ubuntu 192.168.56.10"]
+    W["Wazuh: Manager, Indexer y Dashboard"]
+    N["n8n"]
+    D[("MariaDB")]
+    P["Panel del analista"]
+    E["Ejecutor"]
+    M["MCP de lectura"]
+    W -->|Alerta JSON| N
+    N -->|Incidente| D
+    P -->|Decisión e historial| D
+    E <-->|Reserva y resultado| D
+    M -->|SELECT| D
+  end
+  subgraph Debian["VM soc-endpoint: Debian 192.168.56.20"]
+    A["Agente Wazuh 001 y FIM"]
+    R["Receptor y nftables: enp0s8, 60 segundos"]
+  end
+  B -.->|Túnel SSH| P
+  C -.->|Túnel SSH| M
+  A -->|Eventos TCP 1514 por Host Only| W
+  E <-->|SSH por NAT: orden y estado| R

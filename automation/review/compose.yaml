@@ -1,0 +1,37 @@
+name: soc-review
+services:
+  panel:
+    image: soc-lab/review:1.0.0
+    restart: unless-stopped
+    user: "${SOC_REVIEW_UID:?}:${SOC_REVIEW_GID:?}"
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      SOC_REVIEW_USER: dani
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      TZ: UTC
+    volumes:
+      - ./private/db_password:/run/secrets/db_password:ro
+      - ./private/password_hash:/run/secrets/password_hash:ro
+      - ./private/session_key:/run/secrets/session_key:ro
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16777216,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: "0.5"
+    pids_limit: 64
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz',timeout=4).read()"]
+      interval: 15s
+      timeout: 5s
+      start_period: 15s
+      retries: 4
+    networks: [automation]
+networks:
+  automation:
+    external: true
+    name: soc-automation_default

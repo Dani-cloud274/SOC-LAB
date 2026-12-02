@@ -1,0 +1,44 @@
+# Secretos y configuración generada localmente
+.env
+.env.*
+!.env.example
+!.env.*.example
+**/private/
+**/deployment.env
+**/deployment-manifest.json
+**/hmac_key
+**/mcp-token.txt
+**/mcp-token.txt.*
+*.pem
+*.key
+id_ed25519*
+id_rsa*
+
+# Datos y copias operativas; las migraciones SQL de código se conservan
+**/backups/
+*.sql.gz
+*.dump
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+
+# Paquetes privados generados durante la instalación
+**/endpoint-setup.zip
+**/soc-response-endpoint.zip
+**/soc-mcp-client.zip
+
+# Archivos temporales y dependencias locales
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Exportaciones locales recogidas antes de preparar la copia publica
+**/publication-export/
+**/soc-lab-config-revision.zip

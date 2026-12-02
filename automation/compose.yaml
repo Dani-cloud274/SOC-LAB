@@ -1,0 +1,64 @@
+name: soc-automation
+
+services:
+  mariadb:
+    image: mariadb@sha256:e1d5495f445654134f226f55a41ce0da227116f6f27f283101f405c794d841fc
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?}
+      MARIADB_ROOT_HOST: localhost
+      MARIADB_DATABASE: soc_lab
+      MARIADB_USER: soc_n8n
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD:?}
+      TZ: UTC
+    command:
+      - --innodb-buffer-pool-size=128M
+      - --max-connections=30
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 30s
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks:
+      - default
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n@sha256:17a3e5a8c5e2a7440cc757f5392d57b50eefdfd46eac4532a7dea9bf2735d9ae
+    restart: unless-stopped
+    mem_limit: 1g
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      DB_TYPE: sqlite
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?}
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+      N8N_HOST: localhost
+      N8N_PORT: "5678"
+      N8N_PROTOCOL: http
+      N8N_EDITOR_BASE_URL: http://localhost:5678/
+      WEBHOOK_URL: http://localhost:5678/
+      GENERIC_TIMEZONE: Europe/Madrid
+      TZ: Europe/Madrid
+      NODE_OPTIONS: --max-old-space-size=512
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    networks:
+      - default
+      - wazuh
+
+volumes:
+  mariadb_data:
+  n8n_data:
+
+networks:
+  default: {}
+  wazuh:
+    external: true
+    name: single-node_default

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Acceso del analista{% endblock %}
+{% block body %}
+<section class="login-card card"><span class="eyebrow">ANALYST ACCESS</span><h1>Revisar. Decidir.<br>Dejar constancia.</h1><p class="muted">Accede a los incidentes y registra decisiones vinculadas a una acción concreta.</p>
+{% if error %}<div class="notice error" role="alert">{{ error }}</div>{% endif %}
+<form method="post" action="{{ url_for('login') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<label for="username">Usuario</label><input id="username" name="username" autocomplete="username" maxlength="64" required>
+<label for="password">Contraseña</label><input id="password" type="password" name="password" autocomplete="current-password" maxlength="128" required>
+<button class="primary wide" type="submit">Entrar en la consola <span>→</span></button></form></section>
+{% endblock %}

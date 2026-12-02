@@ -1,0 +1,7 @@
+private/
+deployment.env
+deployment-manifest.json
+__pycache__/
+*.pyc
+.venv/
+screenshots/

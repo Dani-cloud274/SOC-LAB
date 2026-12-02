@@ -1,0 +1,30 @@
+name: soc-mcp
+services:
+  reader:
+    image: soc-lab/mcp:1.0.0
+    restart: unless-stopped
+    user: "${SOC_MCP_UID:?}:${SOC_MCP_GID:?}"
+    ports:
+      - "127.0.0.1:8090:8090"
+    volumes:
+      - ./private/db_password:/run/secrets/db_password:ro
+      - ./private/mcp_token:/run/secrets/mcp_token:ro
+    read_only: true
+    tmpfs:
+      - "/tmp:rw,noexec,nosuid,size=8388608,mode=1777"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    cpus: "0.5"
+    pids_limit: 48
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/healthz',timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    networks: [automation]
+networks:
+  automation:
+    external: true
+    name: soc-automation_default

@@ -1,0 +1,6 @@
+flowchart TD
+  W["Webhook POST /soc-wazuh"] --> N["Validar y normalizar"]
+  N --> I{"¿Alerta válida?"}
+  I -->|Sí| S["INSERT o actualización de entregas"]
+  S --> O["HTTP 200: accepted=true"]
+  I -->|No| B["HTTP 400: accepted=false"]

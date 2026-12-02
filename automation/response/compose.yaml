@@ -1,0 +1,28 @@
+name: soc-response
+services:
+  executor:
+    image: soc-lab/response:1.0.0
+    command: [watch]
+    restart: unless-stopped
+    user: "${SOC_RESPONSE_UID:?}:${SOC_RESPONSE_GID:?}"
+    environment:
+      TZ: UTC
+      SOC_APPROVED_AFTER: "${SOC_APPROVED_AFTER:-}"
+    volumes:
+      - ./private/id_ed25519:/run/secrets/id_ed25519:ro
+      - ./private/known_hosts:/run/secrets/known_hosts:ro
+      - ./private/hmac_key:/run/secrets/hmac_key:ro
+      - ./private/db_password:/run/secrets/db_password:ro
+    read_only: true
+    tmpfs:
+      - "/tmp:rw,noexec,nosuid,size=8388608,mode=1777"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 192m
+    cpus: "0.5"
+    pids_limit: 32
+    networks: [automation]
+networks:
+  automation:
+    external: true
+    name: soc-automation_default

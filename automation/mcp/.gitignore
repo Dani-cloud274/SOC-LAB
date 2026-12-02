@@ -1,0 +1,6 @@
+private/
+*.zip
+deployment.env
+deployment-manifest.json
+__pycache__/
+*.pyc

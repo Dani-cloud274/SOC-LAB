@@ -1,0 +1,399 @@
+{
+  "assembled_date": "2026-12-02",
+  "scope": "Public component source packages plus three reviewed deployment files supplied by the owner. No new runtime tests performed.",
+  "files": [
+    {
+      "path": "automation/review/.dockerignore",
+      "source_package": "soc-review-v1.zip",
+      "sha256_original": "335471e70d78ff4b8082ee33cc8d17a56842f1135ebc01643646560633556a45",
+      "sha256_packaged": "335471e70d78ff4b8082ee33cc8d17a56842f1135ebc01643646560633556a45",
+      "changed": false
+    },
+    {
+      "path": "automation/review/.gitignore",
+      "source_package": "soc-review-v1.zip",
+      "sha256_original": "19e37e18005a15c8da8bba880847cdd56f35c231a0f92d5600fcad06dea56bb9",
+      "sha256_packaged": "19e37e18005a15c8da8bba880847cdd56f35c231a0f92d5600fcad06dea56bb9",
+      "changed": false
+    },
+    {
+      "path": "automation/review/Dockerfile",
+      "source_package": "soc-review-v1.zip",
+      "sha256_original": "deeb205af1c47d33029e4ae614c7b786d69573986ce831adf0df7934017fb4f6",
+      "sha256_packaged": "deeb205af1c47d33029e4ae614c7b786d69573986ce831adf0df7934017fb4f6",
+      "changed": false
+    },
+    {
+      "path": "automation/review/README.md",
+      "source_package": "soc-review-v1.zip",
+      "sha256_original": "b25206cd885a88b6619f42c5a0cce551828af39b02705c07c29b8966331190cf",
+      "sha256_packaged": "429db6b331b6116fc2fe62aaaf379b516436a727cc768a502922af368778aaf7",
+      "changed": true
+    },
+    {
+      "path": "automation/review/TESTING.md",
+      "source_package": "soc-review-v1.zip",
+      "sha256_original": "3fb73e2e7788bb6427480bb18dcdbc6c24b142a3ced2e6a7ce1f771f4f89bfd8",
+      "sha256_packaged": "3fb73e2e7788bb6427480bb18dcdbc6c24b142a3ced2e6a7ce1f771f4f89bfd8",
+      "changed": false
+    },
+    {
+      "path": "automation/review/compose.yaml",
+      "source_package": "soc-review-v1.zip",
+      "sha256_original": "4a5fbbb96b9365e17ed21e44dda19a1a350b3d83a9210dbc04082bf11eeda7ff",
+      "sha256_packaged": "4a5fbbb96b9365e17ed21e44dda19a1a350b3d83a9210dbc04082bf11eeda7ff",
+      "changed": false
+    },
+    {
+      "path": "automation/review/install.py",
+      "source_package": "soc-review-v1.zip",
+      "sha256_original": "acccbdf1de824868d7d880658d733febb6e14805cc54fa6ea3d8efab67812a29",
+      "sha256_packaged": "acccbdf1de824868d7d880658d733febb6e14805cc54fa6ea3d8efab67812a29",
+      "changed": false
+    },
+    {
+      "path": "automation/review/requirements.txt",
+      "source_package": "soc-review-v1.zip",
+      "sha256_original": "ea59d62fcf997480d4b42dd093cb912415c3ad6a69387bfccfef1549cf2c68f0",
+      "sha256_packaged": "ea59d62fcf997480d4b42dd093cb912415c3ad6a69387bfccfef1549cf2c68f0",
+      "changed": false
+    },
+    {
+      "path": "automation/review/review_app/__init__.py",
+      "source_package": "soc-review-v1.zip",
+      "sha256_original": "bab41afa76f90d44afb992b62c939fb54276a4f44bc887dd022dcf0f179013d4",
+      "sha256_packaged": "bab41afa76f90d44afb992b62c939fb54276a4f44bc887dd022dcf0f179013d4",
+      "changed": false
+    },
+    {
+      "path": "automation/review/review_app/domain.py",
+      "source_package": "soc-review-v1.zip",
+      "sha256_original": "bd70ac880667152bd6034c42b7d0bbfdb2112c1cc6234233ceabc48ea9870b17",
+      "sha256_packaged": "bd70ac880667152bd6034c42b7d0bbfdb2112c1cc6234233ceabc48ea9870b17",
+      "changed": false
+    },
+    {
+      "path": "automation/review/review_app/repository.py",
+      "source_package": "soc-review-v1.zip",
+      "sha256_original": "e65d93cbbcfd4cb4fccd823c632adb478c213fae301d1424d5da1fecd648ee3b",
+      "sha256_packaged": "e65d93cbbcfd4cb4fccd823c632adb478c213fae301d1424d5da1fecd648ee3b",
+      "changed": false
+    },
+    {
+      "path": "automation/review/review_app/static/style.css",
+      "source_package": "soc-review-v1.zip",
+      "sha256_original": "e1849f0784272a72e85213e4a12c60545300ded896f5866125e0daba8654706a",
+      "sha256_packaged": "e1849f0784272a72e85213e4a12c60545300ded896f5866125e0daba8654706a",
+      "changed": false
+    },
+    {
+      "path": "automation/review/review_app/templates/base.html",
+      "source_package": "soc-review-v1.zip",
+      "sha256_original": "5f6a59c887315530ee544151c8e4a3fd8c9469a1e038f2b26b2e3bef7c5a5c8a",
+      "sha256_packaged": "5f6a59c887315530ee544151c8e4a3fd8c9469a1e038f2b26b2e3bef7c5a5c8a",
+      "changed": false
+    },
+    {
+      "path": "automation/review/review_app/templates/detail.html",
+      "source_package": "soc-review-v1.zip",
+      "sha256_original": "e668eeb50cffd0c6e76f43ef5febb862d4e721b42eb692820e26698b225b8168",
+      "sha256_packaged": "e668eeb50cffd0c6e76f43ef5febb862d4e721b42eb692820e26698b225b8168",
+      "changed": false
+    },
+    {
+      "path": "automation/review/review_app/templates/error.html",
+      "source_package": "soc-review-v1.zip",
+      "sha256_original": "00ae64e975b8699cb3aa0a51a5c9223daba3199d449334e49c3ba172d31ae834",
+      "sha256_packaged": "00ae64e975b8699cb3aa0a51a5c9223daba3199d449334e49c3ba172d31ae834",
+      "changed": false
+    },
+    {
+      "path": "automation/review/review_app/templates/index.html",
+      "source_package": "soc-review-v1.zip",
+      "sha256_original": "070cef5c5d96b0fc6bea80b2c52f32e23cc4107ea834b3f23093a80ef04c4093",
+      "sha256_packaged": "070cef5c5d96b0fc6bea80b2c52f32e23cc4107ea834b3f23093a80ef04c4093",
+      "changed": false
+    },
+    {
+      "path": "automation/review/review_app/templates/login.html",
+      "source_package": "soc-review-v1.zip",
+      "sha256_original": "bf0969c7d7f2690ba0dd5fb2ee03727a97c9d9dc5da3899b5dab2c8dd7ef5d8f",
+      "sha256_packaged": "bf0969c7d7f2690ba0dd5fb2ee03727a97c9d9dc5da3899b5dab2c8dd7ef5d8f",
+      "changed": false
+    },
+    {
+      "path": "automation/review/tests/test_installer.py",
+      "source_package": "soc-review-v1.zip",
+      "sha256_original": "1c9d99527953cb44ae283f4175d2abc3ba50c07f73036a3e828a67ac91455661",
+      "sha256_packaged": "1c9d99527953cb44ae283f4175d2abc3ba50c07f73036a3e828a67ac91455661",
+      "changed": false
+    },
+    {
+      "path": "automation/review/tests/test_review.py",
+      "source_package": "soc-review-v1.zip",
+      "sha256_original": "8c88a832f65fc6ed972795722510c40afe114613933f2070c9ea6102c95eabf6",
+      "sha256_packaged": "8c88a832f65fc6ed972795722510c40afe114613933f2070c9ea6102c95eabf6",
+      "changed": false
+    },
+    {
+      "path": "automation/review/tests/verify_access.py",
+      "source_package": "soc-review-v1.zip",
+      "sha256_original": "4cb1416803f8910736174cdc8c24a102061145daaef30c1198dfbb9c7b089723",
+      "sha256_packaged": "4cb1416803f8910736174cdc8c24a102061145daaef30c1198dfbb9c7b089723",
+      "changed": false
+    },
+    {
+      "path": "automation/review/wsgi.py",
+      "source_package": "soc-review-v1.zip",
+      "sha256_original": "f3de7ca72f05c0732f5ef5b385c70d7e90b03db0d32c519c26def1fc6bb43bc9",
+      "sha256_packaged": "f3de7ca72f05c0732f5ef5b385c70d7e90b03db0d32c519c26def1fc6bb43bc9",
+      "changed": false
+    },
+    {
+      "path": "automation/response/.dockerignore",
+      "source_package": "soc-response-v1.zip",
+      "sha256_original": "21b315aa933064b0cd8ec512e86ea41c4abeffb0e1890908e1e61756aa7f60d5",
+      "sha256_packaged": "21b315aa933064b0cd8ec512e86ea41c4abeffb0e1890908e1e61756aa7f60d5",
+      "changed": false
+    },
+    {
+      "path": "automation/response/.gitignore",
+      "source_package": "soc-response-v1.zip",
+      "sha256_original": "cd4779afb42e28d65659722f09c60fd63a1ea94438b23b22f4298f3ab9aa31d3",
+      "sha256_packaged": "cd4779afb42e28d65659722f09c60fd63a1ea94438b23b22f4298f3ab9aa31d3",
+      "changed": false
+    },
+    {
+      "path": "automation/response/Dockerfile",
+      "source_package": "soc-response-v1.zip",
+      "sha256_original": "54357e62e397b4393f9931884d8ab697e2caea5c8836b2837a98603319302588",
+      "sha256_packaged": "54357e62e397b4393f9931884d8ab697e2caea5c8836b2837a98603319302588",
+      "changed": false
+    },
+    {
+      "path": "automation/response/README.md",
+      "source_package": "soc-response-v1.zip",
+      "sha256_original": "6f8276ad342768c341716d8fc780cef071112edb6aee8ed0f3988ea5dd08d035",
+      "sha256_packaged": "4890542b1930ec705c5aec57b3e0fb129c212458ef4c249163677db18f7acb03",
+      "changed": true
+    },
+    {
+      "path": "automation/response/compose.yaml",
+      "source_package": "soc-response-v1.zip",
+      "sha256_original": "20be33e1653dfeecb7eb5522f7d4d9a0be3640cda4c3e99554489c9c59b78d6d",
+      "sha256_packaged": "20be33e1653dfeecb7eb5522f7d4d9a0be3640cda4c3e99554489c9c59b78d6d",
+      "changed": false
+    },
+    {
+      "path": "automation/response/install_endpoint.py",
+      "source_package": "soc-response-v1.zip",
+      "sha256_original": "749cac08dd7c63ebfb31e8411a447e3dc64cb6bd389d52c80131b70a3c0e3613",
+      "sha256_packaged": "749cac08dd7c63ebfb31e8411a447e3dc64cb6bd389d52c80131b70a3c0e3613",
+      "changed": false
+    },
+    {
+      "path": "automation/response/requirements.txt",
+      "source_package": "soc-response-v1.zip",
+      "sha256_original": "0d3b9f3f98c2a2d69ffa5767f7bf8169a796d3303d671465ec8b0c5d5827f3c9",
+      "sha256_packaged": "0d3b9f3f98c2a2d69ffa5767f7bf8169a796d3303d671465ec8b0c5d5827f3c9",
+      "changed": false
+    },
+    {
+      "path": "automation/response/setup.py",
+      "source_package": "soc-response-v1.zip",
+      "sha256_original": "01724c796b9997834585f0b5b48a43ba9a5ce176578dd0875b3581df8104eb6f",
+      "sha256_packaged": "01724c796b9997834585f0b5b48a43ba9a5ce176578dd0875b3581df8104eb6f",
+      "changed": false
+    },
+    {
+      "path": "automation/response/soc_response/__init__.py",
+      "source_package": "soc-response-v1.zip",
+      "sha256_original": "d0e80173306ddcaec0aa0d65545cb59f38e2e8616deb84b4a23894fc185ad26c",
+      "sha256_packaged": "d0e80173306ddcaec0aa0d65545cb59f38e2e8616deb84b4a23894fc185ad26c",
+      "changed": false
+    },
+    {
+      "path": "automation/response/soc_response/endpoint.py",
+      "source_package": "soc-response-v1.zip",
+      "sha256_original": "81601f3d38f7c187ee34b795d51ecbd517563a6e681eebd315b6a9e6db5a0a5e",
+      "sha256_packaged": "81601f3d38f7c187ee34b795d51ecbd517563a6e681eebd315b6a9e6db5a0a5e",
+      "changed": false
+    },
+    {
+      "path": "automation/response/soc_response/firewall.py",
+      "source_package": "soc-response-v1.zip",
+      "sha256_original": "090066ffcd8310034532661011f6fdb084e927c86692be8943aba38b7d9a0694",
+      "sha256_packaged": "090066ffcd8310034532661011f6fdb084e927c86692be8943aba38b7d9a0694",
+      "changed": false
+    },
+    {
+      "path": "automation/response/soc_response/protocol.py",
+      "source_package": "soc-response-v1.zip",
+      "sha256_original": "c72c5ed0d61d4511f4c22d6908668bfccadcbdbd385d939a601a569a95d2129b",
+      "sha256_packaged": "c72c5ed0d61d4511f4c22d6908668bfccadcbdbd385d939a601a569a95d2129b",
+      "changed": false
+    },
+    {
+      "path": "automation/response/soc_response/repository.py",
+      "source_package": "soc-response-v1.zip",
+      "sha256_original": "c085d7118ed7ae7fa6c53341c7f9ba95cb55ead07526f1742117708141744836",
+      "sha256_packaged": "c085d7118ed7ae7fa6c53341c7f9ba95cb55ead07526f1742117708141744836",
+      "changed": false
+    },
+    {
+      "path": "automation/response/soc_response/worker.py",
+      "source_package": "soc-response-v1.zip",
+      "sha256_original": "8ad476b106665cca87e8a275398ade96debc3e36b8f9bc4c0281c9599225583b",
+      "sha256_packaged": "8ad476b106665cca87e8a275398ade96debc3e36b8f9bc4c0281c9599225583b",
+      "changed": false
+    },
+    {
+      "path": "automation/response/sql/003-response.sql",
+      "source_package": "soc-response-v1.zip",
+      "sha256_original": "c6657a95a939f80698e39368b7e55c6b4f468ba628d96e3290a17207fee09c2e",
+      "sha256_packaged": "c6657a95a939f80698e39368b7e55c6b4f468ba628d96e3290a17207fee09c2e",
+      "changed": false
+    },
+    {
+      "path": "automation/response/tests/test_response.py",
+      "source_package": "soc-response-v1.zip",
+      "sha256_original": "71d70c115cbc04f27b7a0ac81a953ddded48ffc320b67d8a809538b470b1db87",
+      "sha256_packaged": "71d70c115cbc04f27b7a0ac81a953ddded48ffc320b67d8a809538b470b1db87",
+      "changed": false
+    },
+    {
+      "path": "automation/mcp/.dockerignore",
+      "source_package": "soc-mcp-v1.zip",
+      "sha256_original": "7bb65644b3589706043cac5b7f68a67c5b7f464364672de4b5129794537e5154",
+      "sha256_packaged": "7bb65644b3589706043cac5b7f68a67c5b7f464364672de4b5129794537e5154",
+      "changed": false
+    },
+    {
+      "path": "automation/mcp/.gitignore",
+      "source_package": "soc-mcp-v1.zip",
+      "sha256_original": "988e63385ba4330f6f454ec75b66bdf2c39e7926c21ece57df18d5aa49be9565",
+      "sha256_packaged": "988e63385ba4330f6f454ec75b66bdf2c39e7926c21ece57df18d5aa49be9565",
+      "changed": false
+    },
+    {
+      "path": "automation/mcp/Dockerfile",
+      "source_package": "soc-mcp-v1.zip",
+      "sha256_original": "23638f212a2407064251b5d85ee1ce1f5bf1844b95cec78b35b83755d9b6fe31",
+      "sha256_packaged": "23638f212a2407064251b5d85ee1ce1f5bf1844b95cec78b35b83755d9b6fe31",
+      "changed": false
+    },
+    {
+      "path": "automation/mcp/README.md",
+      "source_package": "soc-mcp-v1.zip",
+      "sha256_original": "bfdbd82554061611af7851132bc357394e2199a8fe4ad8b3e6243a2d1919b1f1",
+      "sha256_packaged": "0b479bb792dda8da3e8140bba617cdd0a3806f9a87fdf4a49cda60ec4b1634ec",
+      "changed": true
+    },
+    {
+      "path": "automation/mcp/compose.yaml",
+      "source_package": "soc-mcp-v1.zip",
+      "sha256_original": "b79537612b3cf0863addc21cceacbccfcc02b6527f0080741047776adac03821",
+      "sha256_packaged": "b79537612b3cf0863addc21cceacbccfcc02b6527f0080741047776adac03821",
+      "changed": false
+    },
+    {
+      "path": "automation/mcp/install.py",
+      "source_package": "soc-mcp-v1.zip",
+      "sha256_original": "f8b7e4b4d41074158970999588d463250a163b43d8f32b976dfe4255f678dfd4",
+      "sha256_packaged": "f8b7e4b4d41074158970999588d463250a163b43d8f32b976dfe4255f678dfd4",
+      "changed": false
+    },
+    {
+      "path": "automation/mcp/requirements.txt",
+      "source_package": "soc-mcp-v1.zip",
+      "sha256_original": "3e9234a0bb63753fbe70632bfd784c264dd5916e99312b1aeaa311e48d77a87a",
+      "sha256_packaged": "3e9234a0bb63753fbe70632bfd784c264dd5916e99312b1aeaa311e48d77a87a",
+      "changed": false
+    },
+    {
+      "path": "automation/mcp/soc_mcp/__init__.py",
+      "source_package": "soc-mcp-v1.zip",
+      "sha256_original": "50287dae9b071ff6d71a40510d7a19e1e959db93aadc5faa110aaf710419285d",
+      "sha256_packaged": "50287dae9b071ff6d71a40510d7a19e1e959db93aadc5faa110aaf710419285d",
+      "changed": false
+    },
+    {
+      "path": "automation/mcp/soc_mcp/repository.py",
+      "source_package": "soc-mcp-v1.zip",
+      "sha256_original": "fd481693007c6f6aa42ee402aca5b803e39822d18c2f39f8c13f319c3d3ca72e",
+      "sha256_packaged": "fd481693007c6f6aa42ee402aca5b803e39822d18c2f39f8c13f319c3d3ca72e",
+      "changed": false
+    },
+    {
+      "path": "automation/mcp/soc_mcp/repository_config.py",
+      "source_package": "soc-mcp-v1.zip",
+      "sha256_original": "d8f8db9e6fd529a9d3956d93b31ce0f24a3e0bdab27662cc41f2c26624b70c85",
+      "sha256_packaged": "d8f8db9e6fd529a9d3956d93b31ce0f24a3e0bdab27662cc41f2c26624b70c85",
+      "changed": false
+    },
+    {
+      "path": "automation/mcp/soc_mcp/server.py",
+      "source_package": "soc-mcp-v1.zip",
+      "sha256_original": "25014f4d497afbfd08cb3b68780e68ef6ecdf897bd4ba209263d379b00bfb1d0",
+      "sha256_packaged": "25014f4d497afbfd08cb3b68780e68ef6ecdf897bd4ba209263d379b00bfb1d0",
+      "changed": false
+    },
+    {
+      "path": "automation/mcp/tests/test_mcp.py",
+      "source_package": "soc-mcp-v1.zip",
+      "sha256_original": "c5265fc9f65a4f77be4785bd2d27436814823f603735e9ba6db5923854d5b77e",
+      "sha256_packaged": "c5265fc9f65a4f77be4785bd2d27436814823f603735e9ba6db5923854d5b77e",
+      "changed": false
+    },
+    {
+      "path": "automation/mcp/windows/AGENTS.md",
+      "source_package": "soc-mcp-v1.zip",
+      "sha256_original": "95144398ab521ec0903d78f26deb2452df6934d2c9dc1f8caa953958113e099b",
+      "sha256_packaged": "95144398ab521ec0903d78f26deb2452df6934d2c9dc1f8caa953958113e099b",
+      "changed": false
+    },
+    {
+      "path": "automation/mcp/windows/setup-client.ps1",
+      "source_package": "soc-mcp-v1.zip",
+      "sha256_original": "05d396b78682fbb973e7ed388c046977c2202df7ea617c5738f08b6114590ee2",
+      "sha256_packaged": "05d396b78682fbb973e7ed388c046977c2202df7ea617c5738f08b6114590ee2",
+      "changed": false
+    },
+    {
+      "path": "automation/mcp/windows/start-assistant.ps1",
+      "source_package": "soc-mcp-v1.zip",
+      "sha256_original": "7e61db96ab3494b02d750d7fdece9c29fc85c110abdcd174b1604b8ca0ddb047",
+      "sha256_packaged": "7e61db96ab3494b02d750d7fdece9c29fc85c110abdcd174b1604b8ca0ddb047",
+      "changed": false
+    }
+  ],
+  "deployment_files": [
+    {
+      "path": "automation/compose.yaml",
+      "source_package": "soc-lab-config-revision.zip",
+      "source_entry": "compose.yaml",
+      "sha256_original": "1f1a15ebda62720d56c71bbca9f5b26187db04669a8c499024e6ff4eba3cae0a",
+      "sha256_packaged": "1f1a15ebda62720d56c71bbca9f5b26187db04669a8c499024e6ff4eba3cae0a",
+      "changed": false,
+      "treatment": "Unchanged; mandatory variable references contain no credential values."
+    },
+    {
+      "path": "integrations/custom-soc-n8n",
+      "source_package": "soc-lab-config-revision.zip",
+      "source_entry": "custom-soc-n8n",
+      "sha256_original": "2af64e49b37855c0f88c64bd0b8f1ea6ecd52f08359332997754bb6f6a74f166",
+      "sha256_packaged": "2af64e49b37855c0f88c64bd0b8f1ea6ecd52f08359332997754bb6f6a74f166",
+      "changed": false,
+      "treatment": "Unchanged code; authentication token is received as argv[2]."
+    },
+    {
+      "path": "automation/sql/schema.sql",
+      "source_package": "soc-lab-config-revision.zip",
+      "source_entry": "schema.sql",
+      "sha256_original": "187a592bebac01c8d7a7a9853bd032c0c17dc314f0618499ddcbc2e9fd10c94c",
+      "sha256_packaged": "8f93f299518caaeab36c8ca8dac4745825006f6302d0c0a9242de1e678639f1e",
+      "changed": true,
+      "treatment": "Added provenance comments and removed three table AUTO_INCREMENT counters; retained all table definitions. No rows or SQL users."
+    }
+  ]
+}

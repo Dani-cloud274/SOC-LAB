@@ -1,0 +1,6 @@
+private/
+deployment.env
+deployment-manifest.json
+endpoint-setup.zip
+__pycache__/
+*.pyc

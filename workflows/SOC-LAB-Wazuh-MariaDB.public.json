@@ -1,0 +1,180 @@
+{
+  "name": "SOC-LAB - Wazuh a MariaDB",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "soc-wazuh",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -384,
+        -256
+      ],
+      "id": "651f522b-3871-58bc-99ad-773e96ecf77c",
+      "name": "Webhook"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO incidents (\n    manager_name, event_id, event_time,\n    agent_id, agent_name, agent_ip,\n    rule_id, rule_level, description,\n    file_path, event_type, raw_alert\n)\nVALUES (\n    $1, JSON_UNQUOTE($2), $3,\n    JSON_UNQUOTE($4), $5, $6,\n    $7, $8, $9,\n    $10, $11, $12\n)\nON DUPLICATE KEY UPDATE\n    delivery_count = delivery_count + 1,\n    last_received_at = CURRENT_TIMESTAMP(3);",
+        "options": {
+          "queryReplacement": "={{ [\n  $json.manager_name,\n  JSON.stringify(String(JSON.parse($json.raw_alert).id)),\n  $json.event_time,\n  JSON.stringify(String(JSON.parse($json.raw_alert).agent.id)),\n  $json.agent_name,\n  $json.agent_ip,\n  $json.rule_id,\n  $json.rule_level,\n  $json.description,\n  $json.file_path,\n  $json.event_type,\n  $json.raw_alert\n] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.5,
+      "position": [
+        288,
+        -384
+      ],
+      "id": "60da0a8e-6d03-5964-8554-b8727d4ed9d5",
+      "name": "Execute a SQL query"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "try {\n  const a = $json.body;\n  if (!a || typeof a !== 'object' || Array.isArray(a))\n    throw new Error('El cuerpo debe ser un objeto JSON');\n\n  function text(value, field, max, required = true) {\n    if (value === undefined || value === null) {\n      if (!required) return null;\n      throw new Error('Falta ' + field);\n    }\n    if (typeof value !== 'string' || !value.trim() || value.length > max)\n      throw new Error('Campo no valido: ' + field);\n    return value;\n  }\n\n  const manager = text(a.manager?.name, 'manager.name', 128);\n  const eventId = text(a.id, 'id', 64);\n  const agentId = text(a.agent?.id, 'agent.id', 16);\n  const ruleId = text(a.rule?.id, 'rule.id', 16);\n\n  if (!/^\\d+\\.\\d+$/.test(eventId) ||\n      !/^\\d{3,16}$/.test(agentId) ||\n      !/^\\d+$/.test(ruleId))\n    throw new Error('Identificador de evento, agente o regla no valido');\n\n  const level = a.rule?.level;\n  if (!Number.isInteger(level) || level < 0 || level > 16)\n    throw new Error('Nivel de regla no valido');\n\n  const stamp = text(a.timestamp, 'timestamp', 40);\n  if (!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?(?:Z|[+-]\\d{2}:?\\d{2})$/.test(stamp))\n    throw new Error('Formato de fecha no valido');\n\n  const calendar = new Date(stamp.slice(0, 19) + 'Z');\n  const instant = new Date(stamp.replace(/([+-]\\d{2})(\\d{2})$/, '$1:$2'));\n\n  if (!Number.isFinite(calendar.getTime()) ||\n      !Number.isFinite(instant.getTime()) ||\n      calendar.toISOString().slice(0, 19) !== stamp.slice(0, 19))\n    throw new Error('Fecha no valida');\n\n  const raw = JSON.stringify(a);\n  if (raw.length > 1048576)\n    throw new Error('Alerta demasiado grande');\n\n  return { json: {\n    valid: true,\n    manager_name: manager,\n    event_id: eventId,\n    event_time: instant.toISOString().slice(0, 23).replace('T', ' '),\n    agent_id: agentId,\n    agent_name: text(a.agent?.name, 'agent.name', 128),\n    agent_ip: text(a.agent?.ip, 'agent.ip', 45, false),\n    rule_id: ruleId,\n    rule_level: level,\n    description: text(a.rule?.description, 'rule.description', 16000),\n    file_path: text(a.syscheck?.path, 'syscheck.path', 4096, false),\n    event_type: text(a.syscheck?.event, 'syscheck.event', 32, false),\n    raw_alert: raw\n  }};\n} catch (error) {\n  return { json: { valid: false, error: error.message } };\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -176,
+        -256
+      ],
+      "id": "d1b267ef-90a2-5b8f-8040-80530bc2072f",
+      "name": "Validar y normalizar"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "62a2448c-3ddb-5206-ad04-51f48c493b84",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        32,
+        -256
+      ],
+      "id": "1f890d8a-33f2-5c4f-b199-f685e80a68d9",
+      "name": "¿Alerta válida?"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"accepted\": true,\n  \"message\": \"Alerta registrada\"\n}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        496,
+        -384
+      ],
+      "id": "569396a9-f5e2-5661-a984-f6da21d38c06",
+      "name": "Respuesta OK"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"accepted\": false,\n  \"error\": \"Formato de alerta no valido\"\n}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        288,
+        -144
+      ],
+      "id": "bdd4ced4-c5b1-5b08-89e6-e5b9eed404c8",
+      "name": "Respuesta no válida"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validar y normalizar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query": {
+      "main": [
+        [
+          {
+            "node": "Respuesta OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar y normalizar": {
+      "main": [
+        [
+          {
+            "node": "¿Alerta válida?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Alerta válida?": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respuesta no válida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "pinData": {}
+}

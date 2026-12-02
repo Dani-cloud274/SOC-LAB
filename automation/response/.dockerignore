@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!soc_response/
+!soc_response/**
+!setup.py
+!install_endpoint.py
+!tests/
+!tests/**
+**/__pycache__/
